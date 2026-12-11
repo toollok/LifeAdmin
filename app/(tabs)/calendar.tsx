@@ -1,0 +1,8 @@
+import React, { useCallback, useState } from 'react';
+import { FlatList, Text, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
+import { format, isSameMonth, startOfMonth } from 'date-fns';
+import { Screen, Heading, Card, Loading, colors } from '@/components/ui';
+import { listTasks } from '@/features/tasks/repository';
+import type { Task } from '@/lib/types';
+export default function CalendarScreen(){const [tasks,setTasks]=useState<Task[]>([]);const [busy,setBusy]=useState(true);const [month,setMonth]=useState(startOfMonth(new Date()));useFocusEffect(useCallback(()=>{listTasks().then(setTasks).catch(()=>setTasks([])).finally(()=>setBusy(false));},[]));const events=tasks.filter(t=>t.due_at&&isSameMonth(new Date(t.due_at),month));return <Screen><Heading subtitle="A simple agenda of dated tasks">Calendar</Heading><View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:14}}><Text onPress={()=>setMonth(m=>new Date(m.getFullYear(),m.getMonth()-1,1))} style={{color:colors.primary,padding:10}}>‹ Previous</Text><Text style={{fontSize:18,fontWeight:'700',color:colors.ink}}>{format(month,'MMMM yyyy')}</Text><Text onPress={()=>setMonth(m=>new Date(m.getFullYear(),m.getMonth()+1,1))} style={{color:colors.primary,padding:10}}>Next ›</Text></View>{busy?<Loading/>:<FlatList data={events} keyExtractor={t=>t.id} ListEmptyComponent={<Card><Text style={{color:colors.muted}}>No tasks scheduled this month.</Text></Card>} renderItem={({item})=><Card><Text style={{fontWeight:'700',color:colors.ink}}>{item.title}</Text><Text style={{color:colors.muted,marginTop:4}}>{format(new Date(item.due_at!),'EEE, d MMM · h:mm a')}</Text></Card>}/>}</Screen>}
