@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Life Admin Assistant",
+    "slug": "life-admin-assistant",
+    "scheme": "lifeadmin",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      ["expo-notifications", {"defaultChannel": "reminders"}],
+      "expo-secure-store",
+      "expo-sqlite"
+    ],
+    "experiments": {"typedRoutes": true},
+    "ios": {"supportsTablet": true, "bundleIdentifier": "com.example.lifeadminassistant"},
+    "android": {"package": "com.example.lifeadminassistant", "permissions": ["NOTIFICATIONS"]}
+  }
+}
